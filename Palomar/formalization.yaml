@@ -1,0 +1,156 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Kernel-Checked Bachoc-Vallentin Tammes Bounds for N = 7 and N = 8 on S^2
+  description: 'Standalone Mathlib-only Lean 4 (v4.36.0) formalization of the Bachoc-Vallentin
+    three-point semidefinite programming bound on the unit two-sphere S^2 in R^3 together with
+    exact kernel-checked rational and flat natural-number LDL^T certificates proving both
+    spherical-code bounds A(3, 0.210) <= 6 (tammes7: among any 7 unit vectors on S^2, two distinct
+    vectors have inner product at least 0.210) and A(3, 0.2612) <= 7 (tammes8: among any 8 unit
+    vectors on S^2, two distinct vectors have inner product at least 0.2612). All polynomial
+    identities, positivity conditions, and positive-semidefiniteness witnesses are verified inside
+    the Lean 4 kernel via decide +kernel (no native_decide, no sorry, strictly standard Lean
+    axioms). For N = 7, the Schuette-van der Waerden (1951) optimum is cos(77.8695 deg) ~ 0.210136,
+    and 0.210 matches the exact TammesValues threshold used in M. Jaswal (2026); for N = 8, the
+    optimum is (2 sqrt(2) - 1)/7 ~ 0.261203875, and 0.2612 lies within 3.9e-6 of optimal.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.MG
+  - math.OC
+  - math.CO
+  msc2020:
+  - 52C17
+  - 90C22
+  - 33C45
+sources:
+- title: Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit Mindestabstand Eins Platz?
+  authors:
+  - Kurt Schuette
+  - Bartel Leendert van der Waerden
+  type: paper
+  location: Mathematische Annalen 123 (1951), 96-124, doi:10.1007/BF02054944
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Establishes the optimal Tammes values for N = 7 (cos(77.8695 deg) ~ 0.210136) and
+    N = 8 ((2 sqrt(2) - 1)/7 ~ 0.261203875) on S^2. This formalization proves the rigorous
+    near-optimal lower bounds 0.210 (N = 7) and 0.2612 (N = 8) via Bachoc-Vallentin three-point
+    SDP certificates rather than the exact algebraic optima.
+- title: New upper bounds for kissing numbers from semidefinite programming
+  authors:
+  - Christine Bachoc
+  - Frank Vallentin
+  type: paper
+  location: Journal of the American Mathematical Society 21 (2008), 909-924, doi:10.1090/S0894-0347-07-00589-9
+  relationship: formalizes
+  author_endorsement: n/a
+  note: Formalizes the three-point semidefinite programming framework (Theorem 4.1), the
+    positive-definite harmonic kernels on S^2 via addition theorem and circle/Legendre reduction,
+    and the polynomial certificate reduction used for both N = 7 and N = 8.
+- title: Exact semidefinite programming bounds for packing problems
+  authors:
+  - Maria Dostert
+  - David de Laat
+  - Philippe Moustrou
+  type: paper
+  location: SIAM Journal on Optimization 31 (2021), no. 2, 1433-1458, doi:10.1137/20M1351692
+  relationship: background
+  author_endorsement: n/a
+  note: Background on exact rational rounding and sum-of-squares verification for three-point
+    spherical-code SDP bounds.
+- title: Optimality of spherical codes via exact semidefinite programming bounds
+  authors:
+  - Henry Cohn
+  - David de Laat
+  - Nando Leijenhorst
+  type: preprint
+  location: arXiv:2403.16874 (2024)
+  relationship: background
+  author_endorsement: n/a
+  note: Background on sharp three-point SDP certificates for spherical codes including N = 8.
+- title: The sphere packing problem in dimension 4
+  authors:
+  - Manvir Jaswal
+  type: other
+  location: Zenodo, doi:10.5281/zenodo.25255650 (2026)
+  relationship: background
+  author_endorsement: n/a
+  note: The statements of tammes7 (threshold 0.210) and tammes8 (threshold 0.2612) match the
+    two conjuncts of TammesValues in D4Packing/Engine/Radial/Tammes.lean.
+completeness:
+  scope: complete
+  note: All four challenge theorems in Palomar/Challenge.lean (tammes7, tammes8,
+    sphericalCodeBound_three_tammes7, sphericalCodeBound_three_tammes8) and the full 56-module
+    Bachoc-Vallentin theory and certificate stack verify with zero sorry, zero native_decide, and
+    strictly standard Lean axioms (propext, Classical.choice, Quot.sound). Note honestly that the
+    proved inner-product thresholds are 0.210 (N = 7, degree-12 certificate, objective ~ 6.99833
+    < 7, versus exact optimum ~ 0.210136) and 0.2612 (N = 8, degree-7 certificate, objective < 8,
+    versus exact optimum (2 sqrt(2) - 1)/7 ~ 0.261203875), not the irrational algebraic optima.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0,
+      with offline numerical SDP solving and exact rational/integer LDL^T rounding re-verified
+      entirely inside the Lean 4 kernel via decide +kernel.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized the Bachoc-Vallentin three-point bound, addition theorem for
+      Legendre/Chebyshev kernels on S^2, rational polynomial checker, and flat natural-number
+      LDL^T positive-semidefiniteness checker enabling fast kernel verification of degree-12
+      (N = 7) and degree-7 (N = 8) certificates.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every certificate
+    check is re-verified inside the Lean 4 kernel using strictly standard axioms (no native_decide).
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. All four target theorems use
+    exclusively standard Mathlib definitions on EuclideanSpace R (Fin 3) with zero custom
+    definitions. The thresholds 0.210 (N = 7) and 0.2612 (N = 8) are rational bounds strictly
+    below the respective Schuette-van der Waerden (1951) exact optima.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry, zero
+    native_decide, and all audited declarations strictly within {propext, Classical.choice,
+    Quot.sound}. Heavy certificate modules are sequentially ordered via private imports so peak
+    memory remains bounded under parallel Lake builds.
+alignment:
+  namespace: Tammes78Challenge
+  statements:
+  - source: Tammes problem lower bound for 7 points on S^2 (max pairwise cosine >= 0.210)
+    lean: Tammes78Challenge.tammes7
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Geometry.BachocVallentin.tammes7 (from degree-12 Bachoc-Vallentin
+      certificate A(3, 21/100) <= 6).
+  - source: Tammes problem lower bound for 8 points on S^2 (max pairwise cosine >= 0.2612)
+    lean: Tammes78Challenge.tammes8
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Geometry.BachocVallentin.tammes8 (from degree-7 Bachoc-Vallentin
+      certificate A(3, 653/2500) <= 7).
+  - source: Spherical-code upper bound A(3, 0.210) <= 6 on S^2
+    lean: Tammes78Challenge.sphericalCodeBound_three_tammes7
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Geometry.BachocVallentin.sphericalCodeBound_three_tammes7.
+  - source: Spherical-code upper bound A(3, 0.2612) <= 7 on S^2
+    lean: Tammes78Challenge.sphericalCodeBound_three_tammes8
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to MathlibExt.Geometry.BachocVallentin.sphericalCodeBound_three_tammes8.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0).
+related_formalizations: []

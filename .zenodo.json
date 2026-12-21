@@ -1,0 +1,22 @@
+{
+  "title": "Kernel-Checked Bachoc\u2013Vallentin Tammes Bounds for N = 7 and N = 8 on S^2 in Lean 4",
+  "upload_type": "software",
+  "description": "Standalone Mathlib-only Lean 4 (v4.36.0) formalization of the Bachoc-Vallentin three-point semidefinite programming bound on the unit two-sphere S^2 in R^3, together with exact kernel-checked rational and flat natural-number LDL^T certificates proving A(3, 0.210) <= 6 (tammes7) and A(3, 0.2612) <= 7 (tammes8). Every polynomial identity and positive-semidefiniteness witness is verified inside the Lean 4 kernel using decide +kernel, with zero sorry, zero native_decide, and strictly standard Lean axioms.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "Tammes problem",
+    "spherical codes",
+    "Bachoc-Vallentin bound",
+    "semidefinite programming",
+    "formal verification"
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "version": "0.1.0"
+}

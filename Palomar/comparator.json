@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "Tammes78Challenge.tammes7",
+    "Tammes78Challenge.tammes8",
+    "Tammes78Challenge.sphericalCodeBound_three_tammes7",
+    "Tammes78Challenge.sphericalCodeBound_three_tammes8"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
