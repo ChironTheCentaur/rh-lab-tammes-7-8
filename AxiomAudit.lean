@@ -3,8 +3,10 @@ Copyright 2026 Skyler Niedzielski.
 Licensed under the Apache License, Version 2.0 (see LICENSE).
 -/
 
-import Palomar.Solution
-import Tammes78
+module
+
+public import Palomar.Solution
+public import Tammes78
 
 #print axioms Tammes78Challenge.tammes7
 #print axioms Tammes78Challenge.tammes8
